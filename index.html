@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ajay Dost 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Comic Neue','Poppins',sans-serif; background:#fff8e3; overflow-x:hidden; scroll-behavior:smooth;}
+
+/* HERO */
+.hero{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4); position:relative; overflow:hidden; }
+.hero h1{
+  font-size:clamp(3rem,6vw,5rem); font-weight:800; color:#ff4d6d;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ffcc00; margin-bottom:20px; animation:glow 2s infinite alternate;
+}
+.hero .profile{
+  width:200px; height:200px; border-radius:50%; margin:20px 0; border:5px dashed #fff; object-fit:cover; box-shadow:0 0 50px rgba(0,0,0,0.3); animation:popIn 1s ease-out;
+}
+.hero button{
+  padding:16px 50px; border:none; border-radius:50px; background:#ff6f91; color:#fff; font-size:1.1rem; cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,0.2); transition:0.3s; margin-top:15px;
+}
+.hero button:hover{ transform:scale(1.1); }
+
+/* GLOW & POP */
+@keyframes glow{0%{text-shadow:0 0 10px #fff,0 0 20px #ffcc00;}100%{text-shadow:0 0 30px #fff,0 0 60px #ff00cc;}}
+@keyframes popIn{0%{transform:scale(0);}100%{transform:scale(1);}}
+
+/* BALLOONS */
+.balloon{ position:absolute; bottom:-150px; font-size:2rem; animation:floatBalloon linear infinite; cursor:pointer; transition:0.3s transform,0.3s opacity;}
+.balloon:hover{ transform:scale(1.3) rotate(-20deg); opacity:0; animation:none; }
+
+/* BALLOON FLOAT */
+@keyframes floatBalloon{0%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-50vh) rotate(15deg);}100%{transform:translateY(-120vh) rotate(-15deg);}}
+
+/* CONFETTI */
+canvas{position:fixed;top:0;left:0;pointer-events:none;z-index:999;}
+
+/* SECTIONS */
+.section{ max-width:1200px; margin:auto; padding:100px 20px; perspective:1200px; opacity:0; transform:translateY(80px) rotateX(15deg); transition:1s ease;}
+.section.show{ opacity:1; transform:translateY(0) rotateX(0deg); }
+
+/* HEADINGS */
+.section h2{
+  text-align:center; font-size:3rem; margin-bottom:50px; color:#ff4d6d; text-shadow:2px 2px #fff;
+  overflow:hidden; transform-style:preserve-3d;
+}
+.section h2 span{ display:inline-block; opacity:0; transform:translateY(20px) rotateX(15deg); }
+.section h2 span.show{ opacity:1; transform:translateY(0) rotateX(0deg); transition:0.5s ease; }
+
+/* SLIDERS */
+.slider{ position:relative; max-width:800px; margin:0 auto 40px; }
+.slide{ display:none; }
+.slide img{ width:100%; border-radius:30px; border:3px solid #ff4d6d; box-shadow:0 20px 50px rgba(0,0,0,0.3); transition:0.5s transform; transform-style:preserve-3d; }
+.slide img:hover{ transform:scale(1.05) rotateY(10deg) rotateX(-5deg); }
+
+/* TEXT BOX */
+.text-box{ background:#fff0e0; padding:35px; border-radius:25px; max-width:900px; margin:auto; border:2px dashed #ff4d6d; box-shadow:0 15px 40px rgba(0,0,0,0.2); transition:0.5s transform,0.5s box-shadow; }
+.text-box:hover{ transform:translateY(-5px) scale(1.02); box-shadow:0 25px 60px rgba(0,0,0,0.35); }
+.text-box h3{ font-size:1.6rem; margin-bottom:12px; color:#ff6f91; }
+.text-box p{ font-size:1.05rem; line-height:1.7; color:#333; }
+
+/* WISHES MESSAGE */
+.wishes{ text-align:center; margin-top:50px; font-size:1.5rem; color:#ff4d6d; font-weight:700; text-shadow:0 0 10px #fff; animation:wishGlow 2s infinite alternate;}
+@keyframes wishGlow{0%{text-shadow:0 0 10px #fff,0 0 20px #ff6a00;}100%{text-shadow:0 0 30px #fff,0 0 50px #ff00cc;}}
+
+/* FOOTER */
+.footer{ text-align:center; padding:50px 20px; font-size:1rem; color:#ff4d6d; font-weight:bold; }
+
+/* RESPONSIVE */
+@media(max-width:600px){ .profile{width:130px;height:130px;} .section h2{font-size:2.4rem;} .wishes{font-size:1.2rem;} }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<canvas id="confetti"></canvas>
+
+<!-- BALLOONS -->
+<script>
+const balloons=["🎈","🎉","🥳","✨","💖"];
+for(let i=0;i<30;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.innerText=balloons[Math.floor(Math.random()*balloons.length)];
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(5+Math.random()*6)+"s";
+    b.style.fontSize=(20+Math.random()*45)+"px";
+    b.style.opacity=Math.random();
+    document.body.appendChild(b);
+}
+</script>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <h1>Happy Birthday Ajay Dost 🎂</h1>
+  <img class="profile" src="images/img2.jpg" alt="Ajay Das">
+  <button onclick="playBirthdayTune()">🎵 Play Birthday Song</button>
+</section>
+
+<!-- DHURGAM -->
+<section class="section" id="dhurgam">
+<h2 id="dhurgam-title"></h2>
+<div class="slider" id="slider1">
+  <div class="slide"><img src="images/raj.jpg"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"></div>
+</div>
+<div class="text-box">
+<h3>Village Life ❤️</h3>
+<p>Morning fields, muddy roads, free laughter, and pure hearts. Dhurgam gave Ajay simplicity, strength, and lifelong memories.</p>
+<h3 style="margin-top:20px;">Golden Childhood 🤝</h3>
+<p>Cricket till sunset 🏏, cycling with friends 🚴‍♂️, dreaming under stars ✨.</p>
+</div>
+</section>
+
+<!-- BIRATNAGAR -->
+<section class="section" id="biratnagar">
+<h2 id="biratnagar-title"></h2>
+<div class="slider" id="slider2">
+    <div class="slide"><img src="images/20190108_210700.jpg"></div>
+  <div class="slide"><img src="images/20190108_210827.jpg"></div>
+  <div class="slide"><img src="images/20190422_153649.jpg"></div>
+  <div class="slide"><img src="images/20180708_170803.jpg"></div>
+</div>
+<div class="text-box">
+<h3>New Chapter 🚀</h3>
+<p>New city, new mindset, new ambition. Biratnagar shaped confidence and vision.</p>
+<h3 style="margin-top:20px;">Focus & Growth 📚</h3>
+<p>Late nights, exams, pressure — but unstoppable determination.</p>
+</div>
+</section>
+
+<!-- WISHES -->
+<div class="wishes">
+💖 Birthday Wishes from Krishna Das: <br>
+"Hope you become a successful Civil Engineer in the coming year! 🚀🏗️"
+</div>
+
+
+<script>
+/* AUTO SLIDERS */
+function startSlider(id){
+    let slides=document.querySelectorAll(`#${id} .slide`);
+    let i=0; slides[0].style.display="block";
+    setInterval(()=>{
+        slides[i].style.display="none";
+        i=(i+1)%slides.length;
+        slides[i].style.display="block";
+    },3000);
+}
+startSlider("slider1"); startSlider("slider2");
+
+/* HAPPY BIRTHDAY TUNE */
+function playBirthdayTune(){
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const notes=[264,264,297,264,352,330,264,264,297,264,396,352,264,264,528,440,352,330,297,466,466,440,352,396,352];
+    let t=ctx.currentTime;
+    notes.forEach((freq,i)=>{
+        const osc=ctx.createOscillator();
+        osc.type="sine";
+        osc.frequency.value=freq;
+        osc.connect(ctx.destination);
+        osc.start(t+i*0.35);
+        osc.stop(t+i*0.35+0.3);
+    });
+}
+
+/* CONFETTI */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+let conf=[]; for(let i=0;i<150;i++){
+    conf.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*6+2,d:Math.random()*5+2,color:`hsl(${Math.random()*360},80%,60%)`});
+}
+function draw(){ ctx.clearRect(0,0,canvas.width,canvas.height); conf.forEach(c=>{ ctx.fillStyle=c.color; ctx.beginPath(); ctx.arc(c.x,c.y,c.r,0,Math.PI*2); ctx.fill(); c.y+=c.d; if(c.y>canvas.height){c.y=0;} }); requestAnimationFrame(draw); }
+draw();
+
+/* TYPING ANIMATION FOR HEADINGS */
+function typeHeading(id,text){
+    const el=document.getElementById(id);
+    el.innerHTML='';
+    text.split('').forEach((char,i)=>{
+        let span=document.createElement('span'); span.innerText=char;
+        el.appendChild(span);
+        setTimeout(()=>{span.classList.add('show');},50*i);
+    });
+}
+typeHeading("dhurgam-title","🌾 Dhurgam – Roots of Greatness");
+typeHeading("biratnagar-title","🏫 Biratnagar – Class 12 Era");
+
+/* SEQUENTIAL SECTION SHOW & FIREWORKS ON SCROLL */
+const sections=document.querySelectorAll('.section');
+window.addEventListener('scroll',()=>{
+    const trigger=window.innerHeight*0.8;
+    sections.forEach(section=>{
+        const top=section.getBoundingClientRect().top;
+        if(top<trigger){ 
+            section.classList.add('show');
+            createFireworks(section); 
+        }
+    });
+});
+
+/* SIMPLE FIREWORKS EFFECT */
+function createFireworks(section){
+    const fw=document.createElement('div');
+    fw.style.position='absolute';
+    fw.style.left=(window.innerWidth/2 -50)+'px';
+    fw.style.top=(section.offsetTop+100)+'px';
+    fw.style.width='100px';
+    fw.style.height='100px';
+    fw.style.borderRadius='50%';
+    fw.style.background='radial-gradient(circle, #ff0, #f00, #f0f)';
+    fw.style.opacity='0.7';
+    fw.style.animation='fwAnim 0.8s forwards';
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),800);
+}
+const style=document.createElement('style');
+style.innerHTML=`@keyframes fwAnim{0%{transform:scale(0);opacity:1;}50%{transform:scale(1.5) rotate(360deg);opacity:0.8;}100%{transform:scale(2) rotate(720deg);opacity:0;}}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
